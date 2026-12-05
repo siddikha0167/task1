@@ -1,0 +1,15 @@
+database=ConstructionMaterial
+
+table=Construction
+
+attributes:
+materialId
+materialName
+materialCategory
+brand
+unitOfMeasurement
+pricePerUnit
+availableStock
+manufacturingDate
+
+

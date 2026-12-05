@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Construction Material Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">🏗️ BuildMaster</div>
+    <nav>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#add">Add Material</a>
+        <a href="#materials">Materials</a>
+    </nav>
+</header>
+
+<section class="hero" id="dashboard">
+    <div>
+        <h1>Construction Material Management</h1>
+        <p>Manage your construction materials, stock and pricing efficiently.</p>
+        <a href="#add" class="hero-btn">+ Add New Material</a>
+    </div>
+</section>
+
+<main>
+
+    <section class="stats">
+        <div class="stat-card">
+            <h3>Total Materials</h3>
+            <p id="totalMaterials">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Total Stock</h3>
+            <p id="totalStock">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Categories</h3>
+            <p id="totalCategories">0</p>
+        </div>
+    </section>
+
+    <section class="form-section" id="add">
+        <h2 id="formTitle">Add Construction Material</h2>
+
+        <form id="materialForm">
+
+            <input type="hidden" id="materialId">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Material Name</label>
+                    <input type="text" id="materialName" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Material Category</label>
+                    <input type="text" id="materialCategory" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Brand</label>
+                    <input type="text" id="brand" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Unit Of Measurement</label>
+                    <input type="text" id="unitOfMeasurement" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Price Per Unit</label>
+                    <input type="number" id="pricePerUnit"
+                           min="0" step="0.01" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Available Stock</label>
+                    <input type="number" id="availableStock"
+                           min="0" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Manufacturing Date</label>
+                    <input type="date" id="manufacturingDate" required>
+                </div>
+
+            </div>
+
+            <div class="form-buttons">
+                <button type="submit" id="submitBtn">Add Material</button>
+                <button type="button" class="cancel-btn"
+                        onclick="resetForm()">Clear</button>
+            </div>
+
+        </form>
+    </section>
+
+    <section class="materials-section" id="materials">
+
+        <div class="section-heading">
+            <div>
+                <h2>Construction Materials</h2>
+                <p>Manage all your available materials.</p>
+            </div>
+
+            <button onclick="getMaterials()" class="refresh-btn">
+                ↻ Refresh
+            </button>
+        </div>
+
+        <div class="search-box">
+            <input type="number" id="searchId"
+                   placeholder="Enter Material ID">
+            <button onclick="getMaterialById()">Search</button>
+            <button onclick="getMaterials()" class="all-btn">View All</button>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Category</th>
+                        <th>Brand</th>
+                        <th>Unit</th>
+                        <th>Price</th>
+                        <th>Stock</th>
+                        <th>Manufacturing Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="materialTable">
+                    <tr>
+                        <td colspan="9">Loading materials...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 BuildMaster | Construction Material Management System</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
